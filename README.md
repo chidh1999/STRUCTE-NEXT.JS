@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# STRUCTE Frontend (Next.js)
 
-## Getting Started
+Repo **deploy độc lập**. Auth qua httpOnly cookies từ API backend (repo khác).
 
-First, run the development server:
+**Điều khiển source:** [AGENTS.md](./AGENTS.md) → [docs/RULES.md](./docs/RULES.md) → [STRUCTE.md](./STRUCTE.md)
+
+---
+
+## Tài liệu
+
+| Khi làm gì | File |
+|------------|------|
+| Thêm module / feature | [docs/add-module.md](./docs/add-module.md) → [docs/adding-a-feature.md](./docs/adding-a-feature.md) |
+| API contract (gọi BE) | [docs/api-contract.md](./docs/api-contract.md) |
+| Types sync BE | [types/contract/README.md](./types/contract/README.md) |
+| UI / Tailwind v4 | [docs/tailwind-v4.md](./docs/tailwind-v4.md) |
+| CRUD admin + permissions | [docs/ui-page-templates.md](./docs/ui-page-templates.md) |
+| Design system | [docs/ui-design-system.md](./docs/ui-design-system.md) |
+| Prompt AI | [docs/PROMPT-template.md](./docs/PROMPT-template.md) |
+| CI/CD | [.github/workflows/ci.yml](./.github/workflows/ci.yml) |
+
+---
+
+## Quick start
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.local.example .env.local
+npm install && npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Web: http://localhost:3000  
+- API (env): `NEXT_PUBLIC_API_URL=http://localhost:3001/api/v1`  
+- Login: `admin@structe.dev` / `Admin123!`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Route | Mô tả |
+|-------|--------|
+| `/login`, `/register` | Public |
+| `/dashboard` | Overview |
+| `/dashboard/users` | Users CRUD + permissions |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## Docker
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run docker:up
+npm run docker:dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Build prod: set `NEXT_PUBLIC_API_URL` = URL HTTPS API public.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## Thêm module → file nào
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Layer | Path |
+|-------|------|
+| Types | `types/contract/{domain}.ts` |
+| API client | `features/{domain}/api.ts` |
+| Logic / UI | `features/{domain}/hooks/`, `components/` |
+| Route | `app/(dashboard)/dashboard/{domain}/page.tsx` |
+| Permissions UI | `lib/permissions.ts`, `sidebar-nav.tsx`, `usePermissions()` |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Cần bảng API từ repo backend trước** — xem [docs/add-module.md](./docs/add-module.md).

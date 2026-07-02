@@ -1,26 +1,159 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Chỉ scan TS/TSX — KHÔNG scan .md (Tailwind generate CSS invalid từ ví dụ docs) */
+@source "../app/**/*.{js,ts,jsx,tsx}";
+@source "../components/**/*.{js,ts,jsx,tsx}";
+@source "../features/**/*.{js,ts,jsx,tsx}";
+@source "../providers/**/*.{js,ts,jsx,tsx}";
+@source "../lib/**/*.{js,ts,jsx,tsx}";
+
+/* Source tokens — đổi theo html.light / html.dark */
+:root,
+html.light {
+  color-scheme: light;
+
+  --background: #f8fbff;
+  --foreground: #64748b;
+  --heading: #475569;
+  --surface: #ffffff;
+  --surface-muted: #f1f5fb;
+  --border: #e2e8f0;
+  --border-soft: #eef2f7;
+
+  --brand: #14b8a6;
+  --brand-hover: #0d9488;
+  --brand-light: #ccfbf1;
+  --brand-soft: #ecfdf8;
+
+  --accent: #6366f1;
+  --accent-light: #e0e7ff;
+  --accent-soft: #eef2ff;
+
+  --coral: #f97316;
+  --coral-light: #ffedd5;
+
+  --success: #059669;
+  --success-light: #d1fae5;
+  --warning: #d97706;
+  --warning-light: #fef3c7;
+  --danger: #dc2626;
+  --danger-light: #fee2e2;
+
+  --muted: #94a3b8;
+  --muted-foreground: #b0bec9;
 }
 
+html.dark {
+  color-scheme: dark;
+
+  --background: #0f172a;
+  --foreground: #94a3b8;
+  --heading: #e2e8f0;
+  --surface: #1e293b;
+  --surface-muted: #172033;
+  --border: #334155;
+  --border-soft: #243044;
+
+  --brand: #2dd4bf;
+  --brand-hover: #5eead4;
+  --brand-light: rgb(45 212 191 / 0.18);
+  --brand-soft: rgb(45 212 191 / 0.1);
+
+  --accent: #a5b4fc;
+  --accent-light: rgb(165 180 252 / 0.18);
+  --accent-soft: rgb(165 180 252 / 0.1);
+
+  --coral: #fb923c;
+  --coral-light: rgb(251 146 60 / 0.18);
+
+  --success: #34d399;
+  --success-light: rgb(52 211 153 / 0.15);
+  --warning: #fbbf24;
+  --warning-light: rgb(251 191 36 / 0.15);
+  --danger: #f87171;
+  --danger-light: rgb(248 113 113 / 0.15);
+
+  --muted: #64748b;
+  --muted-foreground: #475569;
+}
+
+/* Map → Tailwind utilities (inline = dùng var, đổi realtime) */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-heading: var(--heading);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-border-soft: var(--border-soft);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-light: var(--brand-light);
+  --color-brand-soft: var(--brand-soft);
+
+  --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
+  --color-accent-soft: var(--accent-soft);
+
+  --color-coral: var(--coral);
+  --color-coral-light: var(--coral-light);
+
+  --color-success: var(--success);
+  --color-success-light: var(--success-light);
+  --color-warning: var(--warning);
+  --color-warning-light: var(--warning-light);
+  --color-danger: var(--danger);
+  --color-danger-light: var(--danger-light);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply bg-background text-foreground font-sans antialiased transition-colors duration-200;
+}
+
+.dashboard-canvas {
+  background:
+    radial-gradient(ellipse 80% 60% at 0% 0%, var(--brand-soft) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 50% at 100% 0%, var(--accent-soft) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, var(--coral-light) 0%, transparent 45%),
+    var(--background);
+}
+
+.auth-canvas {
+  background:
+    radial-gradient(ellipse 70% 60% at 15% 10%, var(--brand-soft) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 50% at 85% 90%, var(--accent-soft) 0%, transparent 45%),
+    var(--background);
+}
+
+@layer components {
+  .ui-card {
+    @apply rounded-2xl border border-border-soft bg-surface p-6 shadow-sm;
+  }
+
+  .ui-card-title {
+    @apply mb-4 text-sm font-semibold uppercase tracking-wide text-muted;
+  }
+
+  .ui-btn-primary {
+    @apply inline-flex h-10 items-center justify-center rounded-xl bg-brand px-4 text-sm font-semibold text-white shadow-md shadow-brand/25 transition-all hover:bg-brand-hover hover:shadow-lg hover:shadow-brand/30 active:scale-[0.98] disabled:opacity-50;
+  }
+
+  .ui-btn-secondary {
+    @apply inline-flex h-10 items-center justify-center rounded-xl border border-border bg-surface px-4 text-sm font-semibold text-foreground transition-all hover:border-brand/30 hover:bg-brand-soft disabled:opacity-50;
+  }
+
+  .ui-btn-ghost {
+    @apply inline-flex h-10 items-center justify-center rounded-xl px-4 text-sm font-semibold text-muted transition-all hover:bg-surface-muted hover:text-brand disabled:opacity-50;
+  }
+
+  .ui-input {
+    @apply h-11 w-full rounded-xl border border-border bg-surface px-3.5 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-brand focus:ring-2 focus:ring-brand-light;
+  }
 }
